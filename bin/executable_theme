@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# theme: multi-app theme switcher (pack-based, app plugins)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export ROOT
+
+# common.sh first: it sets XDG_CONFIG_HOME, which apps/bat.sh reads at source
+# time. The rest only define functions, so their order is free.
+# shellcheck disable=SC1090
+for lib in common pack apps apply render check; do source "$ROOT/lib/$lib.sh"; done
+
+theme_have jq || theme_die "jq is required"
+theme_apps_init
+
+usage() {
+  cat <<EOF
+Usage:
+  theme [status]            Show current theme
+  theme help                Show this
+  theme list [dark|light]   List packs, optionally one appearance only
+  theme apply <id>          Apply pack (unique prefix ok)
+  theme reload              Re-apply current + reload hooks
+  theme toggle              Switch light/dark; prefer the current theme's sibling
+  theme variant             Apply the family's next variant, same appearance
+  theme cycle               Apply next theme with the current appearance
+  theme doctor              Check active files and live app state
+  theme check [<id>]        Fail if any pack no longer renders
+  theme preview <id> [dir]  Render a pack to a directory and print the path
+
+Env:
+  THEME_KITTY_SOCKET_GLOB   Kitty socket glob (default: /tmp/kitty-*)
+  THEME_NO_RELOAD           Install only; skip every app's reload hook
+
+Packs:  $PACKS_DIR
+State:  $STATE_DIR
+Apps:   ${THEME_APPS[*]}
+EOF
+}
+
+# --- commands ----------------------------------------------------------------
+
+cmd="${1:-}"
+case "$cmd" in
+  ""|status)
+    theme_show_current
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  list)
+    shift
+    theme_list_packs "${1:-}"
+    ;;
+  apply)
+    shift
+    [[ -n "${1:-}" ]] || theme_die "usage: theme apply <id>"
+    theme_apply "$1"
+    ;;
+  reload)
+    # Full apply, so active files re-sync if the pack itself changed.
+    reload_id="$(theme_require_current)"
+    theme_apply "$reload_id"
+    ;;
+  toggle)
+    theme_toggle_appearance
+    ;;
+  variant)
+    theme_cycle_variant
+    ;;
+  cycle)
+    theme_cycle_appearance
+    ;;
+  doctor)
+    theme_doctor
+    ;;
+  check)
+    shift
+    theme_check "${1:-}"
+    ;;
+  preview)
+    shift
+    theme_preview "$@"
+    ;;
+  *)
+    # No bare pack ids. Every command name would otherwise be one typo away from
+    # being read as a pack and applied, and a pack id is not a verb. Naming a real
+    # pack is the one mistake worth answering precisely, so it gets the command it
+    # meant; anything else is a typo and gets pointed at help.
+    if resolved="$(theme_resolve_pack "$cmd" 2>/dev/null)"; then
+      theme_die "no such command '$cmd'. To apply that pack: theme apply $resolved"
+    fi
+    theme_die "unknown command '$cmd'. See: theme help"
+    ;;
+esac

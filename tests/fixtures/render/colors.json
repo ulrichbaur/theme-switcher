@@ -1,0 +1,26 @@
+{
+  "name": "Fixture Probe",
+  "appearance": "dark",
+  "family": "fx-render",
+  "variant": "probe",
+  "priority": 10,
+  "upstream": {
+    "repo": "https://example.invalid/fx-render"
+  },
+  "palette": {
+    "ink": "#101112",
+    "paper": "#fdfcfb",
+    "claimed_by_nobody": "#abcdef"
+  },
+  "ui": {
+    "fg": "paper",
+    "bg": "ink"
+  },
+  "syn": {
+    "variable": "none"
+  },
+  "chrome": {
+    "url": "#72a7bc"
+  },
+  "term": ["ink", "paper", "#0f0e0d"]
+}

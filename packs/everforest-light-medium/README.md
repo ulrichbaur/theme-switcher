@@ -1,0 +1,51 @@
+# Everforest Light Medium
+
+Appearance: **light**
+Upstream: [sainnhe/everforest](https://github.com/sainnhe/everforest) (light, medium contrast, MIT)
+
+## Where the data comes from
+
+The same upstream sources as `everforest-light-hard`, read for the other value of
+`a:background`: `everforest#get_palette()` in `autoload/everforest.vim` and
+`palette.md` for the colours, `colors/everforest.vim` lines 332–384 for `syn`,
+`palette.md`'s Highlights table for the `ui` ladder, and sainnhe's own
+[Alacritty config](https://gist.github.com/sainnhe/6432f83181c4520ea87b5211fed27950)
+for `ui.bg` and the terminal row.
+
+Contrast is a background-only axis. `palette1` (13 keys) comes in
+hard/medium/soft × dark/light, `palette2` (14 keys) only in dark/light, so this pack
+shares `everforest-light-hard`'s foregrounds exactly and replaces its backgrounds
+entirely. `palette` holds **both appearances at medium contrast**, 27 entries each,
+with the light slice under upstream's own names and the complete dark slice under a
+`dark_` prefix.
+
+The mapping is not parameterized by contrast or by appearance. `ui`, `syn`, `vcs`,
+`diff`, `diag`, `term` and `chrome` are byte-identical to `everforest-light-hard`'s;
+everything that differs between the two packs is a background value. See that pack's
+README for why the terminal row is inverted, why `ui.bg_dim` keeps `bg_dim`, and why
+`chrome` is not upstream.
+
+## Non-obvious mappings
+
+**`ui.bg` is `bg0` (`#fdf6e3`), matching sainnhe's Alacritty config for this
+contrast.** Measured against it, `bg1`–`bg4` sit 5.8, 9.8, 16.8 and 21.2 percentage
+points of relative luminance away, so `ui.nontext` takes `bg3` and `ui.whitespace`
+takes `bg4` as `palette.md` assigns them, with no reaching past them to `bg5`.
+
+**The recessive side of the scale collapses onto the background.** `bg0` is upstream's
+lightest light shade, so nothing sits above it on the recessive side and `ui.bg_m1`
+through `ui.bg_m3` all resolve onto `bg0` itself. See `everforest-light-hard` for why
+that is the mirror of the dark packs' collapse rather than the same thing.
+
+**The normal terminal row tracks the contrast, the accents do not.** Slot 0 is
+`dark_bg3` (`#475258`) and slot 7 is `dark_fg`, matching his config's dark values for
+this contrast; slots 8 and 15 are `fg` and `bg4` (`#e0dcc7`), matching its light ones.
+The accents in both rows come from `palette2`, which does not move with contrast, so
+they are identical to the hard pack's.
+
+## Neovim
+
+`nvim.lua` needs nothing beyond the colorscheme name and `g:everforest_background`.
+`ui.bg` is `bg0`, which is what everforest already renders editor windows on, so
+neovim and every other app in the pack agree on the background without a highlight
+override.

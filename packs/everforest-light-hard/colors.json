@@ -1,0 +1,176 @@
+{
+  "name": "Everforest Light Hard",
+  "appearance": "light",
+  "family": "everforest",
+  "variant": "hard",
+  "priority": 20,
+
+  "upstream": {
+    "repo": "https://github.com/sainnhe/everforest",
+    "variant": "light, hard contrast",
+    "license": "MIT",
+    "palette_source": "autoload/everforest.vim (everforest#get_palette)",
+    "mapping_source": "colors/everforest.vim lines 332-384, palette.md Highlights"
+  },
+
+  "palette": {
+    "bg_dim": "#f2efdf",
+    "bg0": "#fffbef",
+    "bg1": "#f8f5e4",
+    "bg2": "#f2efdf",
+    "bg3": "#edeada",
+    "bg4": "#e8e5d5",
+    "bg5": "#bec5b2",
+
+    "bg_visual": "#f0f2d4",
+    "bg_red": "#ffe7de",
+    "bg_yellow": "#fef2d5",
+    "bg_green": "#f3f5d9",
+    "bg_blue": "#ecf5ed",
+    "bg_purple": "#fceced",
+
+    "fg": "#5c6a72",
+    "red": "#f85552",
+    "orange": "#f57d26",
+    "yellow": "#dfa000",
+    "green": "#8da101",
+    "aqua": "#35a77c",
+    "blue": "#3a94c5",
+    "purple": "#df69ba",
+
+    "grey0": "#a6b0a0",
+    "grey1": "#939f91",
+    "grey2": "#829181",
+
+    "statusline1": "#93b259",
+    "statusline2": "#708089",
+    "statusline3": "#e66868",
+
+    "dark_bg_dim": "#1e2326",
+    "dark_bg0": "#272e33",
+    "dark_bg1": "#2e383c",
+    "dark_bg2": "#374145",
+    "dark_bg3": "#414b50",
+    "dark_bg4": "#495156",
+    "dark_bg5": "#4f5b58",
+    "dark_bg_visual": "#4c3743",
+    "dark_bg_red": "#493b40",
+    "dark_bg_yellow": "#45443c",
+    "dark_bg_green": "#3c4841",
+    "dark_bg_blue": "#384b55",
+    "dark_bg_purple": "#463f48",
+    "dark_fg": "#d3c6aa",
+    "dark_red": "#e67e80",
+    "dark_orange": "#e69875",
+    "dark_yellow": "#dbbc7f",
+    "dark_green": "#a7c080",
+    "dark_aqua": "#83c092",
+    "dark_blue": "#7fbbb3",
+    "dark_purple": "#d699b6",
+    "dark_grey0": "#7a8478",
+    "dark_grey1": "#859289",
+    "dark_grey2": "#9da9a0",
+    "dark_statusline1": "#a7c080",
+    "dark_statusline2": "#d3c6aa",
+    "dark_statusline3": "#e67e80"
+  },
+
+  "ui": {
+    "fg": "fg",
+    "fg_dim": "grey2",
+    "fg_reverse": "bg0",
+
+    "bg_dim": "bg_dim",
+    "bg_gutter": "bg0",
+
+    "bg_m3": "bg0",
+    "bg_m2": "bg0",
+    "bg_m1": "bg0",
+    "bg": "bg0",
+    "bg_p1": "bg1",
+    "bg_p2": "bg2",
+
+    "special": "grey0",
+    "nontext": "bg3",
+    "whitespace": "bg4",
+
+    "bg_search": "bg_visual",
+    "bg_visual": "bg_visual"
+  },
+
+  "syn": {
+    "string": "green",
+    "variable": "blue",
+    "number": "purple",
+    "constant": "aqua",
+    "identifier": "blue",
+    "parameter": "fg",
+    "fun": "green",
+    "statement": "red",
+    "keyword": "red",
+    "storage": "orange",
+    "operator": "orange",
+    "preproc": "purple",
+    "type": "yellow",
+    "regex": "green",
+    "deprecated": "grey1",
+    "comment": "grey1",
+    "punct": "fg",
+    "special1": "yellow",
+    "special2": "orange",
+    "special3": "red"
+  },
+
+  "vcs": {
+    "added": "green",
+    "removed": "red",
+    "changed": "blue"
+  },
+
+  "diff": {
+    "add": "bg_green",
+    "delete": "bg_red",
+    "change": "bg_blue",
+    "text": "bg_yellow"
+  },
+
+  "diag": {
+    "ok": "green",
+    "error": "red",
+    "warning": "yellow",
+    "info": "blue",
+    "hint": "green"
+  },
+
+  "term": [
+    "dark_bg3",
+    "dark_red",
+    "dark_green",
+    "dark_yellow",
+    "dark_blue",
+    "dark_purple",
+    "dark_aqua",
+    "dark_fg",
+    "fg",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "purple",
+    "aqua",
+    "bg4",
+    "dark_orange",
+    "orange"
+  ],
+
+  "chrome": {
+    "cursor": "orange",
+    "cursor_fg": "bg_visual",
+    "url": "blue",
+
+    "accent": "blue",
+    "accent_alt": "blue",
+    "author": "purple",
+    "search": "yellow"
+  }
+}

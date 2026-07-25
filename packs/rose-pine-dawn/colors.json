@@ -1,0 +1,137 @@
+{
+  "name": "Rosé Pine Dawn",
+  "appearance": "light",
+  "family": "rose-pine",
+  "variant": "dawn",
+  "priority": 20,
+
+  "upstream": {
+    "repo": "https://github.com/rose-pine/neovim",
+    "variant": "dawn",
+    "license": "MIT",
+    "palette_source": "lua/rose-pine/palette.lua (variants.dawn)",
+    "mapping_source": "lua/rose-pine.lua highlight table, lua/rose-pine/config.lua groups"
+  },
+
+  "palette": {
+    "_nc": "#f8f0e7",
+    "base": "#faf4ed",
+    "surface": "#fffaf3",
+    "overlay": "#f2e9e1",
+
+    "highlight_low": "#f4ede8",
+    "highlight_med": "#dfdad9",
+    "highlight_high": "#cecacd",
+
+    "muted": "#9893a5",
+    "subtle": "#797593",
+    "text": "#464261",
+
+    "love": "#b4637a",
+    "gold": "#ea9d34",
+    "rose": "#d7827e",
+    "pine": "#286983",
+    "foam": "#56949f",
+    "iris": "#907aa9",
+    "leaf": "#6d8f89"
+  },
+
+  "ui": {
+    "fg": "text",
+    "fg_dim": "subtle",
+    "fg_reverse": "base",
+
+    "bg_dim": "_nc",
+    "bg_gutter": "highlight_low",
+
+    "bg_m3": "surface",
+    "bg_m2": "surface",
+    "bg_m1": "surface",
+    "bg": "base",
+    "bg_p1": "overlay",
+    "bg_p2": "highlight_med",
+
+    "special": "muted",
+    "nontext": "muted",
+    "whitespace": "muted",
+
+    "bg_search": "highlight_med",
+    "bg_visual": "highlight_med"
+  },
+
+  "syn": {
+    "string": "gold",
+    "variable": "text",
+    "number": "gold",
+    "constant": "gold",
+    "identifier": "text",
+    "parameter": "iris",
+    "fun": "rose",
+    "statement": "pine",
+    "keyword": "pine",
+    "storage": "foam",
+    "operator": "subtle",
+    "preproc": "iris",
+    "type": "foam",
+    "regex": "gold",
+    "deprecated": "muted",
+    "comment": "subtle",
+    "punct": "subtle",
+    "special1": "foam",
+    "special2": "iris",
+    "special3": "love"
+  },
+
+  "vcs": {
+    "added": "foam",
+    "removed": "love",
+    "changed": "rose"
+  },
+
+  "diff": {
+    "add": "#d9e1dd",
+    "delete": "#ecd7d6",
+    "change": "#f3ddd7",
+    "text": "#ecc6c1"
+  },
+
+  "diag": {
+    "ok": "leaf",
+    "error": "love",
+    "warning": "gold",
+    "info": "foam",
+    "hint": "iris"
+  },
+
+  "term": [
+    "overlay",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "muted",
+    "love",
+    "pine",
+    "gold",
+    "foam",
+    "iris",
+    "rose",
+    "text",
+    "leaf",
+    "leaf"
+  ],
+
+  "chrome": {
+    "cursor": "highlight_high",
+    "cursor_fg": "text",
+    "url": "iris",
+
+    "accent": "foam",
+    "accent_alt": "foam",
+    "author": "rose",
+    "search": "gold"
+  }
+}
