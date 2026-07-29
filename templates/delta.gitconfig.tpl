@@ -15,4 +15,4 @@
     minus-emph-style = syntax bold
     line-numbers-minus-style = "{{vcs.removed}}"
     line-numbers-plus-style = "{{vcs.added}}"
-    line-numbers-zero-style = dim
+    line-numbers-zero-style = "{{syn.comment}}"

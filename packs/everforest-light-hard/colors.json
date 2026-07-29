@@ -144,12 +144,12 @@
 
   "term": [
     "dark_bg3",
-    "dark_red",
-    "dark_green",
-    "dark_yellow",
-    "dark_blue",
-    "dark_purple",
-    "dark_aqua",
+    "red",
+    "green",
+    "yellow",
+    "blue",
+    "purple",
+    "aqua",
     "dark_fg",
     "fg",
     "red",
@@ -169,7 +169,7 @@
     "url": "blue",
 
     "accent": "blue",
-    "accent_alt": "blue",
+    "accent_alt": "aqua",
     "author": "purple",
     "search": "yellow"
   }

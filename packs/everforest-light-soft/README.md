@@ -43,11 +43,11 @@ lightest shade at this contrast, so nothing sits above it on the recessive side 
 `everforest-light-hard` for why that is the mirror of the dark packs' collapse rather
 than the same thing.
 
-**The normal terminal row tracks the contrast, the accents do not.** Slot 0 is
-`dark_bg3` (`#4d5960`) and slot 7 is `dark_fg`, matching his config's dark values for
-this contrast; slots 8 and 15 are `fg` and `bg4` (`#d8d3ba`), matching its light ones.
-The accents in both rows come from `palette2`, which does not move with contrast, so
-they are identical to the hard pack's.
+**The terminal end slots track the contrast, while the accents do not.** Slot 0 is
+`dark_bg3` (`#4d5960`) and slot 7 is `dark_fg`; slots 8 and 15 are `fg` and `bg4`
+(`#d8d3ba`). Slots 1–6 and 9–14 both use the stronger light accents, following the
+hard pack's tested foreground strategy. Those accents come from `palette2`, which
+does not move with contrast, so they are identical across the light packs.
 
 ## Neovim
 

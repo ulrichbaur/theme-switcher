@@ -47,27 +47,27 @@ the background. Only bat consumes a recessive rung, as `selectionBorder`.
 It is `palette.md`'s "Dimmed Background", a named role rather than a rung on the
 contrast scale, and a light theme dims by darkening.
 
-**The normal terminal row comes from the dark palette; the bright row is sainnhe's
-exactly.** Upstream sets colours 8–15 as exact duplicates of 0–7, so this pack does
-the reverse of `everforest-dark-hard`'s trick: slots 8–15 carry its own light
-accents, matching his Alacritty config value for value including `fg` for black and
-`bg4` for white, while 0–7 take the dark variant's muted accents under `dark_*`,
-with his *dark* rule at the ends — `dark_bg3` for black and `dark_fg` for white.
+**The normal and bright terminal rows share the light accents.** Upstream sets
+colours 8–15 as exact duplicates of 0–7. Its dark-palette accents proved too weak as
+normal foregrounds on this pack's light background, while the light accents remain
+readable both as text and as coloured cells, so slots 1–6 and 9–14 deliberately
+repeat `red` through `aqua`.
 
-Where his config and the plugin disagree, this pack follows the config: `s:terminal`
-in `colors/everforest.vim` sets light white to `bg3`, while the gist uses `bg4` at
-all three contrast levels.
+The end slots retain the useful inversion from sainnhe's Alacritty config. Normal
+black is `dark_bg3`, bright black is `fg`, normal white is `dark_fg`, and bright
+white is `bg4`. Darkening either white enough to work as a strong foreground makes
+it unreadable as a background behind the terminal's dark text, so the pack
+prioritizes their background use.
 
-Every terminal slot is a palette reference. Earlier revisions of this pack carried
-three hand-darkened literals for green, yellow and white, chosen to stay readable on
-`bg_dim`; on `bg0` the row is upstream's own and needs no adjustment.
+Every terminal slot is a palette reference; no hand-adjusted literals are used.
 
 **`term.16` and `term.17` are `dark_orange` and `orange`.** Orange is the accent
 ANSI has no slot for. Same reasoning as the dark pack, same inversion as the rest of
 the row: the muted variant is normal, this pack's own is bright.
 
-**`chrome` is not upstream.** `chrome.accent` and `chrome.accent_alt` are both
-`blue`, one accent throughout, as in the dark pack. `chrome.search` is `yellow`.
+**`chrome` is not upstream.** `chrome.accent` is `blue`, while
+`chrome.accent_alt` is `aqua` so command and message states can differ from primary
+status chrome. `chrome.search` is `yellow`.
 
 ## Neovim
 
