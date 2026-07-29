@@ -24,6 +24,10 @@ distinction (everforest, for one) set them differently.
 **`syn.variable` is `none`.** Upstream's own value. Variables inherit the
 default foreground rather than being coloured.
 
+**`ui.bg_search` uses `sumiInk4` instead of upstream's `waveBlue2`.** The quieter
+neutral highlight works better for selected rows in lazygit and terminal text
+selection; bat's line and search highlights also inherit it.
+
 **`chrome` is not upstream.** Terminals need a cursor colour and lazygit needs
 to pick an author colour; kanagawa has no opinion on either. Every `chrome`
 entry is a value that already existed in this pack's app files.
