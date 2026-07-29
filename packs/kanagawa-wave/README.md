@@ -29,8 +29,9 @@ neutral highlight works better for selected rows in lazygit and terminal text
 selection; bat's line and search highlights also inherit it.
 
 **`chrome` is not upstream.** Terminals need a cursor colour and lazygit needs
-to pick an author colour; kanagawa has no opinion on either. Every `chrome`
-entry is a value that already existed in this pack's app files.
+to pick an author colour; kanagawa has no opinion on either. In lazygit, my
+commits use the blue accent and everyone else's uses the subdued `fujiGray`
+author role.
 
 **`chrome.url` is a literal.** `#72a7bc` matches no palette entry, so it is
 stored as a raw hex rather than snapped to a nearby colour.

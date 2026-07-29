@@ -1,6 +1,7 @@
 # {{name}}: rendered by `theme apply`. Edit templates/lazygit.yml.tpl.
 gui:
   authorColors:
+    'Ulrich Baur': '{{chrome.accent}}'
     '*': '{{chrome.author}}'
   theme:
     activeBorderColor: ['{{chrome.accent}}', bold]
