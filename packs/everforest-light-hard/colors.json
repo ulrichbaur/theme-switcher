@@ -129,9 +129,9 @@
 
   "diff": {
     "add": "bg_green",
-    "add_emph": "bg_green",
+    "add_emph": "#e8e9bf",
     "delete": "bg_red",
-    "delete_emph": "bg_red",
+    "delete_emph": "#fedad0",
     "change": "bg_blue",
     "text": "bg_yellow"
   },

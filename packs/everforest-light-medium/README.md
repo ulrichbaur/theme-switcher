@@ -19,11 +19,12 @@ entirely. `palette` holds **both appearances at medium contrast**, 27 entries ea
 with the light slice under upstream's own names and the complete dark slice under a
 `dark_` prefix.
 
-The mapping is not parameterized by contrast or by appearance. `ui`, `syn`, `vcs`,
-`diff`, `diag`, `term` and `chrome` are byte-identical to `everforest-light-hard`'s;
-everything that differs between the two packs is a background value. See that pack's
-README for why the terminal row is inverted, why `ui.bg_dim` keeps `bg_dim`, and why
-`chrome` is not upstream.
+The upstream mapping is not parameterized by contrast or appearance. `ui`,
+`syn`, `vcs`, `diag`, `term` and `chrome` use the same keys as
+`everforest-light-hard`; only background values differ. Delta's 20% intra-line
+emphasis blends are therefore evaluated against this variant's own `ui.bg`. See
+that pack's README for why the terminal row is inverted, why `ui.bg_dim` keeps
+`bg_dim`, and why `chrome` is not upstream.
 
 ## Non-obvious mappings
 

@@ -24,9 +24,10 @@ with the dark slice under upstream's own names and the complete light slice unde
 (the bright terminal row needs it), why `syn.keyword` is `red` while `syn.storage` is
 `orange`, why `syn.punct` is `fg`, and why `chrome` is not upstream.
 
-The mapping is not parameterized by contrast. `ui`, `syn`, `vcs`, `diff`, `diag`,
-`term` and `chrome` are byte-identical to `everforest-dark-hard`'s; everything that
-differs between the two packs is a background value.
+The upstream mapping is not parameterized by contrast. `ui`, `syn`, `vcs`,
+`diag`, `term` and `chrome` use the same keys as `everforest-dark-hard`; only
+background values differ. Delta's 30% intra-line emphasis blends are therefore
+evaluated against this variant's own `ui.bg` rather than copied as literals.
 
 ## Non-obvious mappings
 

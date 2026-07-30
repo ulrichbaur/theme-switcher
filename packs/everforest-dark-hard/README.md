@@ -92,6 +92,12 @@ and punctuation matching comments reads badly.
 **`ui.fg_dim` is `grey2`.** Upstream has no dedicated dim foreground; `grey2` is
 its lightest grey, used for cursor line numbers and inactive tab labels.
 
+**Delta's intra-line emphasis backgrounds are 30% accent blends over `ui.bg`.**
+Upstream publishes one green and one red diff wash, already used for complete
+changed lines, so stronger word-level washes are evaluated literals rather than
+additional palette entries. The foreground uses the corresponding VCS accent
+without bold while the rest of the line retains syntax highlighting.
+
 **`chrome` is not upstream.** Terminals need a cursor colour and lazygit needs to
 pick an author colour; everforest has no opinion on either. `chrome.accent` and
 `chrome.accent_alt` are both `blue`, since this pack uses a single accent throughout.

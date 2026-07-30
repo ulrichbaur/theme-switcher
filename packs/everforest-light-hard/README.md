@@ -18,11 +18,12 @@ each, with the light slice under upstream's own names and the complete dark slic
 under a `dark_` prefix. Medium and soft contrast are not carried here but are packs
 of their own, for the reasons that pack's README gives.
 
-The mapping is not parameterized by appearance. Upstream assigns `Keyword` to `red`
-and `Type` to `yellow` whichever variant is loaded, and `palette.md` gives one usage
-table for both, so `ui`, `syn`, `vcs`, `diff` and `diag` are identical to
-`everforest-dark-hard`'s, key for key, apart from the recessive rungs noted below.
-Everything else that differs between the two packs is a palette value.
+The upstream mapping is not parameterized by appearance. Upstream assigns
+`Keyword` to `red` and `Type` to `yellow` whichever variant is loaded, and
+`palette.md` gives one usage table for both, so `ui`, `syn`, `vcs` and `diag` keep
+the same keys as `everforest-dark-hard`, apart from the recessive rungs noted
+below. Delta's evaluated emphasis washes are appearance-specific, as described
+below; everything else that differs between the two packs is a palette value.
 
 ## Non-obvious mappings
 
@@ -60,6 +61,12 @@ it unreadable as a background behind the terminal's dark text, so the pack
 prioritizes their background use.
 
 Every terminal slot is a palette reference; no hand-adjusted literals are used.
+
+**Delta's intra-line emphasis backgrounds are 20% accent blends over `ui.bg`.**
+Upstream publishes one green and one red diff wash, already used for complete
+changed lines, so stronger word-level washes are evaluated literals rather than
+additional palette entries. The foreground uses the corresponding VCS accent
+without bold while the rest of the line retains syntax highlighting.
 
 **`term.16` and `term.17` are `dark_orange` and `orange`.** Orange is the accent
 ANSI has no slot for. Same reasoning as the dark pack, same inversion as the rest of
