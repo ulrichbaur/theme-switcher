@@ -36,12 +36,15 @@ where upstream leaves it empty, and why `syn.regex` is magenta.
 
 ## Non-obvious mappings
 
-**The `diff` washes are the hues' `-100` steps.** `flexoki-dark` uses `-900`, the
-second step from the dark end; this pack uses `-100`, the second from the light
-end, which is the same distance from its own background. Upstream's own diff
-colours are full-strength accents behind dark text, which delta cannot use: it
-would put `vcs.added` text on `diff.add`. Hues follow upstream regardless: green
-for added, red for deleted, purple for changed, blue for `DiffText`.
+**The base `diff` washes are the hues' `-100` steps.** `flexoki-dark` uses
+`-900`, the second step from the dark end; this pack uses `-100`, the second from
+the light end, which is the same distance from its own background. Delta's
+intra-line emphasis uses the slightly darker green and red `-150` washes with a
+single VCS-coloured foreground; the rest of each changed line retains syntax
+highlighting on the base wash. Upstream's own diff colours are full-strength
+accents behind dark text, which delta cannot use: it would put `vcs.added` text
+on `diff.add`. Hues follow upstream regardless: green for added, red for
+deleted, purple for changed, blue for `DiffText`.
 
 **`bg_m1`–`bg_m3` collapse onto `flexoki-paper`.** Nothing in the spec is lighter,
 just as nothing is darker than `flexoki-black` in the dark pack.

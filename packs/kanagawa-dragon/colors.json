@@ -163,7 +163,9 @@
   },
   "diff": {
     "add": "winterGreen",
+    "add_emph": "winterGreen",
     "delete": "winterRed",
+    "delete_emph": "winterRed",
     "change": "winterBlue",
     "text": "winterYellow"
   },

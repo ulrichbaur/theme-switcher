@@ -277,7 +277,9 @@
 
   "diff": {
     "add": "tritanopia_bg_added",
+    "add_emph": "tritanopia_bg_added",
     "delete": "bg_removed",
+    "delete_emph": "bg_removed",
     "change": "tritanopia_bg_changed",
     "text": "tritanopia_bg_changed"
   },

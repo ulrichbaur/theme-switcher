@@ -276,7 +276,9 @@
 
   "diff": {
     "add": "bg_added",
+    "add_emph": "bg_added",
     "delete": "bg_removed",
+    "delete_emph": "bg_removed",
     "change": "bg_changed",
     "text": "bg_changed"
   },

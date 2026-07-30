@@ -175,7 +175,7 @@ there via LuaLS annotations. No pack has needed a role outside it.
 | `ui` | `fg`, `fg_dim`, `fg_reverse`, `bg_dim`, `bg_m3…bg_p2`, `bg_gutter`, `bg_search`, `bg_visual`, `special`, `nontext`, `whitespace` | every app |
 | `syn` | 20 syntax roles | bat, lazygit |
 | `vcs` | `added`, `removed`, `changed` (foregrounds) | delta, lazygit |
-| `diff` | `add`, `delete`, `change`, `text` (backgrounds) | delta, bat |
+| `diff` | `add`, `delete`, `add_emph`, `delete_emph`, `change`, `text` (backgrounds) | delta, bat |
 | `diag` | `error`, `warning`, `info`, `hint`, `ok` | bat |
 | `chrome` | `cursor`, `cursor_fg`, `url`, `accent`, `accent_alt`, `author`, `search` | every app |
 

@@ -196,7 +196,9 @@
 
   "diff": {
     "add": "flexoki-green-900",
+    "add_emph": "flexoki-green-850",
     "delete": "flexoki-red-900",
+    "delete_emph": "flexoki-red-850",
     "change": "flexoki-purple-900",
     "text": "flexoki-blue-900"
   },

@@ -90,7 +90,9 @@
 
   "diff": {
     "add": "#3b4456",
+    "add_emph": "#3b4456",
     "delete": "#4b3148",
+    "delete_emph": "#4b3148",
     "change": "#4b3949",
     "text": "#73515d"
   },

@@ -277,7 +277,9 @@
 
   "diff": {
     "add": "tinted_bg_added",
+    "add_emph": "tinted_bg_added",
     "delete": "tinted_bg_removed",
+    "delete_emph": "tinted_bg_removed",
     "change": "bg_changed",
     "text": "bg_changed"
   },

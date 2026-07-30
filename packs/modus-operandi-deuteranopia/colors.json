@@ -277,7 +277,9 @@
 
   "diff": {
     "add": "deuteranopia_bg_added",
+    "add_emph": "deuteranopia_bg_added",
     "delete": "deuteranopia_bg_removed",
+    "delete_emph": "deuteranopia_bg_removed",
     "change": "deuteranopia_bg_changed",
     "text": "deuteranopia_bg_changed"
   },

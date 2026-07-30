@@ -10,8 +10,8 @@ set -g window-status-current-style fg={{ui.bg}},bg={{chrome.accent_alt}},bold
 set -g window-status-activity-style fg={{chrome.accent}},bg=default,bold
 set -g window-status-bell-style fg={{ui.bg}},bg={{chrome.accent}},bold
 
-set -g message-style fg={{ui.bg}},bg={{chrome.accent}},fill={{chrome.accent}},bold
-set -g message-command-style fg={{ui.bg}},bg={{chrome.accent}},fill={{chrome.accent}},bold
+set -g message-style fg={{chrome.accent}},bg={{ui.bg_p1}},fill={{ui.bg_p1}},bold
+set -g message-command-style fg={{chrome.accent}},bg={{ui.bg_p1}},fill={{ui.bg_p1}},bold
 # choose-tree (including the session switcher) uses mode-style for its cursor
 set -g mode-style fg={{ui.bg}},bg={{chrome.accent_alt}},bold
 

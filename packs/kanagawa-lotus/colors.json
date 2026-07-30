@@ -163,7 +163,9 @@
   },
   "diff": {
     "add": "lotusGreen3",
+    "add_emph": "lotusGreen3",
     "delete": "lotusRed4",
+    "delete_emph": "lotusRed4",
     "change": "lotusCyan",
     "text": "lotusYellow4"
   },

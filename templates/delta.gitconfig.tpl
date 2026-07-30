@@ -9,10 +9,10 @@
     file-style = "{{chrome.accent}}"
     file-decoration-style = none
     hunk-header-decoration-style = "{{ui.bg_p1}}" box ul
-    plus-style = "{{vcs.added}}" "{{diff.add}}"
-    plus-emph-style = syntax bold
-    minus-style = "{{vcs.removed}}" "{{diff.delete}}"
-    minus-emph-style = syntax bold
+    plus-style = syntax "{{diff.add}}"
+    plus-emph-style = "{{vcs.added}}" "{{diff.add_emph}}"
+    minus-style = syntax "{{diff.delete}}"
+    minus-emph-style = "{{vcs.removed}}" "{{diff.delete_emph}}"
     line-numbers-minus-style = "{{vcs.removed}}"
     line-numbers-plus-style = "{{vcs.added}}"
     line-numbers-zero-style = "{{syn.comment}}"

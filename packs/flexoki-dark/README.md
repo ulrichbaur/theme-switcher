@@ -57,13 +57,15 @@ is unlike every other pack here.
 to it (`Conditional`, `Repeat`, `Exception`) is `Keyword`'s green, so the role
 follows those rather than staying empty.
 
-**The `diff` washes are the hues' `-900` steps, not the port's diff colours.**
-`base.lua` renders `DiffAdd` and friends as *full-strength* accent backgrounds
-(`bg = gr`, dark text on saturated green), a choice that works for neovim's diff
-mode but breaks delta, whose plus style puts `vcs.added` text on `diff.add`: green
-on green. The pack keeps upstream's hue choices (green for added, red for
-deleted, purple for changed, blue for `DiffText`) at the `-900` step, deep enough
-to sit behind text.
+**The base `diff` washes are the hues' `-900` steps, not the port's diff
+colours.** `base.lua` renders `DiffAdd` and friends as *full-strength* accent
+backgrounds (`bg = gr`, dark text on saturated green), a choice that works for
+neovim's diff mode but breaks delta, whose plus style puts `vcs.added` text on
+`diff.add`: green on green. The pack keeps upstream's hue choices (green for
+added, red for deleted, purple for changed, blue for `DiffText`) at the `-900`
+step, deep enough to sit behind syntax-highlighted text. Delta's intra-line green
+and red emphasis moves one step lighter to `-850` and uses a single VCS-coloured
+foreground without bold.
 
 **`syn.regex` is magenta.** Upstream defines no regex group; `@string.escape` and
 `@string.special` link to `SpecialChar`, which is `ma`. The bat template uses this
