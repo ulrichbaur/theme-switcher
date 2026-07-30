@@ -30,6 +30,7 @@ declare -A THEME_APP_FILES=(
   [kitty]=kitty.conf
   [lazygit]=lazygit.yml
   [nvim]=nvim.lua
+  [pi]=pi.json
   [tmux]=tmux.conf
 )
 

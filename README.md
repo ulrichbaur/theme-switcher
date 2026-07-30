@@ -125,7 +125,7 @@ not wired up ignores the file written for it.
 
 ### Shipped apps (v1)
 
-`kitty` `foot` `ghostty` `tmux` `nvim` `bat` `delta` `lazygit`
+`kitty` `foot` `ghostty` `tmux` `nvim` `pi` `bat` `delta` `lazygit`
 
 ## Pack convention
 
@@ -308,7 +308,8 @@ provide the stable wiring.
 
 The app configs in this repository include or reference the active theme files.
 Bat's config keeps a static `--theme="theme-switcher"`; applying a pack replaces
-that cached theme.
+that cached theme. Pi likewise selects the stable `theme-switcher` name and loads
+`active/pi.json`; its custom-theme watcher provides the live update.
 
 `theme doctor` does not re-check those includes. `chezmoi status` already reports
 source-vs-deployed drift, and grepping a managed config for a line this repo
