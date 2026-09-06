@@ -32,6 +32,7 @@ declare -A THEME_APP_FILES=(
   [nvim]=nvim.lua
   [pi]=pi.json
   [tmux]=tmux.conf
+  [waybar]=waybar.css
 )
 
 THEME_APPS=()

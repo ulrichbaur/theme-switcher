@@ -125,7 +125,7 @@ not wired up ignores the file written for it.
 
 ### Shipped apps (v1)
 
-`kitty` `foot` `ghostty` `tmux` `nvim` `pi` `bat` `delta` `lazygit`
+`kitty` `foot` `ghostty` `tmux` `nvim` `pi` `bat` `delta` `lazygit` `waybar`
 
 ## Pack convention
 
@@ -137,7 +137,7 @@ packs/<id>/
 ```
 
 Everything else an app reads (`kitty.conf`, `foot.ini`, `ghostty.theme`,
-`tmux.conf`, `bat.tmTheme`, `delta.gitconfig`, `lazygit.yml`) is rendered into
+`tmux.conf`, `waybar.css`, `bat.tmTheme`, `delta.gitconfig`, `lazygit.yml`) is rendered into
 `~/.config/theme/active/` at apply time and lives nowhere else.
 
 **`colors.json` is the source of truth for a pack.** Its first keys are the
@@ -348,7 +348,7 @@ many running windows are behind.
 
 ## Later
 
-- More app modules (yazi, starship, …)
+- More app modules (starship, bottom, yazi if named terminal colours prove insufficient, …)
 - fzf picker UI
 - **nvim.** It keeps its colorscheme plugins and a hand-maintained `nvim.lua` per
   pack; there is no `nvim.lua` template. Generating it would mean extending `syn`
