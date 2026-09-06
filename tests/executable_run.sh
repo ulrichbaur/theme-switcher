@@ -66,7 +66,7 @@ assert_eq() {
 }
 
 # assert_dies NAME WANTED_STDERR CMD…: CMD runs in a command substitution, so
-# theme_die's exit takes the subshell and not the suite.
+# its die is a status and not the end of the suite (see theme_die).
 assert_dies() {
   local name="$1" want="$2" out status=0
   shift 2
@@ -413,12 +413,10 @@ case_toggle() {
     "family 'fx-orphan' publishes no light pack" \
     theme_toggle_target fx-orphan light || rc=1
 
-  # And the apply must not run on a decision that died. theme_toggle_target's die
-  # takes only its command substitution, so theme_toggle_appearance has to read the
-  # status; the `||` below is deliberately the caller shape that suppresses errexit
-  # for the whole function, which is where trusting -e instead would apply the empty
-  # string. grep counts rather than matches, so a message that changes wording still
-  # fails on the count rather than passing quietly.
+  # And the apply must not run on a decision that died (see theme_die). The `||`
+  # below is deliberately the caller shape that suppresses errexit for the whole
+  # function. grep counts rather than matches, so a message that changes wording
+  # still fails on the count rather than passing quietly.
   printf 'fx-solo-dark\n' >"$STATE_DIR/current"
   out="$(theme_toggle_appearance 2>&1)" || status=$?
   assert_eq "toggle: a decision that died never reaches the apply" \
@@ -461,9 +459,8 @@ case_step() {
     "current pack 'fx-rp' is not in the dark variant list" \
     theme_step_target fx-rp "dark variant" 'none' dark ever || rc=1
 
-  # As with toggle, a step that died must not reach the apply: the die takes only
-  # theme_step_target's substitution, and the `||` here is the caller shape that
-  # suppresses errexit for theme_step's whole body.
+  # As with toggle, a step that died must not reach the apply; the `||` is again
+  # the errexit-suppressing caller shape.
   mkdir -p "$STATE_DIR"
   printf 'fx-solo-dark\n' >"$STATE_DIR/current"
   out="$(theme_step "dark variant" "no other dark variant" dark solo 2>&1)" || status=$?

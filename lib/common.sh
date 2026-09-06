@@ -14,6 +14,14 @@ APPS_DIR="$ROOT/apps"
 
 theme_log()  { printf 'theme: %s\n' "$*"; }
 theme_err()  { printf 'theme: %s\n' "$*" >&2; }
+
+# theme_die exits the shell it runs in. Inside a command or process substitution
+# that shell is a subshell, so the caller gets a non-zero status and nothing else.
+# Every caller of a dying function through `$(...)` or `<(...)` therefore reads the
+# status itself. errexit is no substitute: a caller that wraps the call in a
+# condition suppresses -e for the whole body. The same rule loses any array a
+# substitution fills, which is why theme_load_pack_index is called by the caller
+# too. Comments elsewhere that say "see theme_die" mean this note.
 theme_die()  { theme_err "$*"; exit 1; }
 
 # --- app helpers -----------------------------------------------------------

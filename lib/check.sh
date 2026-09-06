@@ -12,9 +12,8 @@
 # unknown palette key in a pack you have not used in a month is otherwise found
 # at the moment you try to switch to it.
 
-# theme_pack_into PACK_ID DEST: theme_materialize by pack id, surviving a
-# failure. The subshell is what makes that possible: theme_materialize dies, and
-# in a subshell that death is a return code.
+# theme_pack_into PACK_ID DEST: theme_materialize by pack id, in a subshell so
+# that its die comes back as a return code (see theme_die).
 theme_pack_into() {
   ( theme_materialize "$PACKS_DIR/$1" "$2" )
 }

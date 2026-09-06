@@ -92,10 +92,8 @@ theme_toggle_target() {
   # appearance would answer with a theme from an unrelated family, which is harder
   # to understand than the sentence naming what is missing.
   #
-  # theme_load_pack_index here and not above: both reads above are command
-  # substitutions, which populate a subshell's arrays and leave this one's empty.
-  # Loading in the branch that needs a lookup also keeps a jq pass off the path a
-  # toggle normally takes.
+  # The index is loaded here, not above: both reads above are substitutions. It
+  # also keeps a jq pass off the path a toggle normally takes.
   if [[ -z "$candidate" ]]; then
     theme_load_pack_index
     theme_die "family '${THEME_PACK_FAMILY[$current]}' publishes no $target pack" \
@@ -113,10 +111,8 @@ theme_toggle_appearance() {
     dark)  target=light ;;
   esac
 
-  # theme_toggle_target's die takes only the command substitution, so its status is
-  # read rather than left to errexit: a caller that wraps a toggle in a condition
-  # suppresses -e for this whole body, and without the check the toggle would go on
-  # to apply the empty string. The message is already on stderr.
+  # Status read explicitly (see theme_die); the toggle would otherwise go on to
+  # apply the empty string. The message is already on stderr.
   next="$(theme_toggle_target "$current" "$target")" || exit 1
   theme_log "toggle $appearance → $target"
   theme_apply "$next"
@@ -145,8 +141,7 @@ theme_step() {
   local label="$1" empty_msg="$2" current next
   shift 2
   current="$(theme_require_current)"
-  # The status is read, not left to errexit, for the reason spelled out in
-  # theme_toggle_appearance.
+  # Status read explicitly (see theme_die).
   next="$(theme_step_target "$current" "$label" "$empty_msg" "$@")" || exit 1
   theme_log "next $label → $next"
   theme_apply "$next"

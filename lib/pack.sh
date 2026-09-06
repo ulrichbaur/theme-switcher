@@ -31,6 +31,8 @@ declare -A THEME_PACK_PRIORITY=()
 
 # Read every pack's colors.json in a single jq pass. Listing, toggle, cycle and
 # every appearance lookup want the whole table, and one jq beats one per pack.
+# Memoised per process. A call inside a substitution fills a subshell's arrays
+# only (see theme_die), so a function that reads the arrays calls this itself.
 theme_load_pack_index() {
   local mf id appearance family variant priority name
   local -a sources=()
@@ -125,9 +127,7 @@ theme_next_in() {
 # through should not be able to disagree. A blank line separates families, and
 # filtering drops a family entirely rather than leaving it empty.
 #
-# theme_load_pack_index runs here and not only inside theme_packs: that call sits in
-# a process substitution, so an index loaded there would populate a subshell's arrays
-# and leave the name and variant lookups below empty.
+# Loads the index itself: theme_packs runs in a process substitution below.
 theme_list_packs() {
   local appearance="${1:-}" id family previous=""
   case "$appearance" in

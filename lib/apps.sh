@@ -59,8 +59,8 @@ theme_app_hook() { declare -F "theme_${1}_${2}" >/dev/null; }
 # split is decided, so an apply, a doctor drift check and the tests cannot
 # disagree about what a pack is supposed to produce.
 #
-# Dies on the first failure. Callers that must survive one (doctor) run it in a
-# subshell, where theme_die takes only the subshell with it.
+# Dies on the first failure. Callers that must survive one (doctor, check) go
+# through theme_pack_into.
 theme_materialize() {
   local pack_dir="$1" dest="$2" app file tpl json out
   json="$pack_dir/colors.json"
@@ -69,13 +69,10 @@ theme_materialize() {
 
   for app in "${THEME_APPS[@]}"; do
     file="${THEME_APP_FILES[$app]}"
-    # Every failure here is checked rather than left to errexit: in an apply this
-    # is what keeps active/ whole, and errexit is suppressed in a caller that
-    # wraps the apply in a condition.
+    # Every status here is read explicitly (see theme_die). In an apply this is
+    # what keeps active/ whole; a broken template would otherwise reach DEST as
+    # an empty file.
     if tpl="$(theme_template_for "$file")"; then
-      # theme_render's own theme_die kills only the command substitution, so its
-      # status has to be read here or a broken template reaches DEST as an empty
-      # file.
       out="$(theme_render "$tpl" "$json")" || theme_die "$app: cannot render $file"
       printf '%s\n' "$out" >"$dest/$file" || theme_die "$app: cannot write $file"
     else
