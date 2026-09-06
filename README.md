@@ -112,6 +112,9 @@ Adopted from `kanagawa.nvim`'s `lua/kanagawa/themes.lua`. No pack has needed a r
 - `bg_m3 → bg_p2` is ordered by contrast with the foreground, not by lightness,
   so templates need no appearance conditionals. Where a theme lacks a shade, steps collapse onto the nearest one.
 - `{{dark}}` is the one appearance flag, for delta. It is a string because `paths(scalars)` drops a `false` leaf.
+  Foot names its `[colors-dark]` / `[colors-light]` section with `{{appearance}}` instead.
+- `templates/foot.ini.tpl` is itself a chezmoi template. chezmoi reads the installed foot version
+  and emits the old `[colors]` layout for foot below 1.26. Rerun `chezmoi apply` after a foot upgrade.
 - `ui.pmenu` and `ui.float` are omitted as neovim-only. `syn.storage` is the one addition;
   a theme that draws no line gives it the `syn.keyword` value.
 - `chrome` is the only group not from upstream. Every entry must be justified by a value the pack's app files already had.
