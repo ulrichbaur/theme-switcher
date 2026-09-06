@@ -354,6 +354,5 @@ many running windows are behind.
   pack; there is no `nvim.lua` template. Generating it would mean extending `syn`
   to treesitter captures and LSP semantic tokens and restoring `ui.pmenu` and
   `ui.float`, a much larger surface than bat's.
-- **The pre-commit hook is repo-local.** `.githooks/pre-commit` runs `theme
-  check` when a commit touches `templates/` or a `colors.json`, and it is active
-  only where `git config core.hooksPath .githooks` has been set.
+- `.githooks/pre-commit` runs `theme check` on template or `colors.json` changes;
+  a chezmoi run-once script sets `core.hooksPath`.
