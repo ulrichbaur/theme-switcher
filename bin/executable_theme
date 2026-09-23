@@ -2,7 +2,8 @@
 # theme: multi-app theme switcher (pack-based, app plugins)
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Resolve symlinks first: ~/.local/bin/theme links here.
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 export ROOT
 
 # common.sh first: it sets XDG_CONFIG_HOME, which apps/bat.sh reads at source
