@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Refuse a commit containing a pack that no longer renders.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+if ! git diff --cached --name-only --diff-filter=ACMR \
+  | grep -qE '^(templates/|packs/[^/]+/colors\.json$)'; then
+  exit 0
+fi
+
+command -v jq >/dev/null 2>&1 || {
+  printf 'pre-commit: jq not found; skipping theme check\n' >&2
+  exit 0
+}
+
+if ! "$repo_root/bin/theme" check >/dev/null; then
+  printf 'pre-commit: rejected. Fix the pack, or --no-verify.\n' >&2
+  exit 1
+fi
