@@ -226,6 +226,68 @@ case_render() {
   return "$rc"
 }
 
+make_foot_mock() {
+  local version="$1" status="$2"
+  mkdir -p "$TMP/mock-foot"
+  printf '#!/usr/bin/env bash\nprintf "%%s\\n" %q\nexit %d\n' \
+    "$version" "$status" >"$TMP/mock-foot/foot"
+  chmod +x "$TMP/mock-foot/foot"
+}
+
+foot_render_with_path() (
+  PATH="$1"
+  theme_foot_render "$SRC/templates/foot.ini.tpl" \
+    "$SRC/packs/rose-pine/colors.json"
+)
+
+foot_output_layout() {
+  case "$1" in
+    *'initial-color-theme=dark'*'[colors-dark]'*) printf 'modern\n' ;;
+    *'[cursor]'*'[colors]'*) printf 'legacy\n' ;;
+    *) printf 'invalid\n' ;;
+  esac
+}
+
+case_foot_render() {
+  local rc=0 out path saved_templates="$TEMPLATES_DIR"
+  TEMPLATES_DIR="$SRC/templates"
+  mkdir -p "$TMP/no-foot"
+  ln -s "$(command -v jq)" "$TMP/no-foot/jq"
+
+  make_foot_mock 'foot version 1.25.9' 0
+  path="$TMP/mock-foot:$PATH"
+  out="$(foot_render_with_path "$path")"
+  assert_eq "foot: versions before 1.26 use the legacy layout" \
+    "$(foot_output_layout "$out")" "legacy" || rc=1
+
+  make_foot_mock 'foot version 1.26.0' 0
+  out="$(foot_render_with_path "$path")"
+  assert_eq "foot: version 1.26 uses the modern layout" \
+    "$(foot_output_layout "$out")" "modern" || rc=1
+
+  make_foot_mock 'foot version 1.28.2' 0
+  out="$(foot_render_with_path "$path")"
+  assert_eq "foot: version 1.28 uses the modern layout" \
+    "$(foot_output_layout "$out")" "modern" || rc=1
+
+  make_foot_mock 'foot version unknown' 0
+  out="$(foot_render_with_path "$path")"
+  assert_eq "foot: an unparseable version uses the modern layout" \
+    "$(foot_output_layout "$out")" "modern" || rc=1
+
+  make_foot_mock 'foot version 1.25.0' 1
+  out="$(foot_render_with_path "$path")"
+  assert_eq "foot: a failed version check uses the modern layout" \
+    "$(foot_output_layout "$out")" "modern" || rc=1
+
+  out="$(foot_render_with_path "$TMP/no-foot")"
+  assert_eq "foot: no executable uses the modern layout" \
+    "$(foot_output_layout "$out")" "modern" || rc=1
+
+  TEMPLATES_DIR="$saved_templates"
+  return "$rc"
+}
+
 case_grid() {
   local rc=0
   local -a ring=()
@@ -725,6 +787,7 @@ case_smoke() {
 
 printf 'theme-switcher\n\n'
 run_case "render: placeholders and failures" case_render
+run_case "foot: version-specific config layout" case_foot_render
 run_case "index: what a pack set is refused for" case_index
 run_case "grid: sibling, family, ring" case_grid
 run_case "resolve" case_resolve

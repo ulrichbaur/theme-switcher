@@ -9,6 +9,7 @@
 # template (nvim.lua) is copied from the pack instead.
 #
 # apps/<name>.sh is optional. Define:
+#   theme_<name>_render   template colors_json   app-specific generated output
 #   theme_<name>_install  pack_dir active_file
 #                                    extra work after the default copy, for an
 #                                    app that cannot read active/ directly
@@ -73,7 +74,13 @@ theme_materialize() {
     # what keeps active/ whole; a broken template would otherwise reach DEST as
     # an empty file.
     if tpl="$(theme_template_for "$file")"; then
-      out="$(theme_render "$tpl" "$json")" || theme_die "$app: cannot render $file"
+      if theme_app_hook "$app" render; then
+        out="$("theme_${app}_render" "$tpl" "$json")" \
+          || theme_die "$app: cannot render $file"
+      else
+        out="$(theme_render "$tpl" "$json")" \
+          || theme_die "$app: cannot render $file"
+      fi
       printf '%s\n' "$out" >"$dest/$file" || theme_die "$app: cannot write $file"
     else
       cp -f "$pack_dir/$file" "$dest/$file" \

@@ -59,18 +59,20 @@ The state root is fixed at `~/.config/theme`; every consumer config hardcodes it
 ## App contract
 
 `THEME_APP_FILES` in `lib/apps.sh` maps each app to its file in `active/`.
-The default install renders `templates/<file>.tpl` to `active/<file>`,
-so an app that reads `active/` needs one entry plus a template and no module file.
+By default, the renderer turns `templates/<file>.tpl` into `active/<file>`.
+A render hook can customize that step. Simple apps need one table entry and one template, with no module file.
 
 `apps/<name>.sh` is optional and defines only the hooks the app has:
 
 ```bash
+theme_<name>_render   template colors_json   # app-specific generated output
 theme_<name>_install  pack_dir active_file   # extra work for an app that cannot read active/
 theme_<name>_reload                          # live update running instances
 theme_<name>_doctor                          # state the pack cannot describe
 ```
 
-Only `bat` has an install hook; it registers the theme in bat's cache.
+`foot` has a render hook for its version-specific config layout.
+`bat` has an install hook that registers the theme in bat's cache.
 Every app gets its file written on every apply, so `active/` always describes one pack.
 `theme doctor` re-renders the current pack and compares, so an edited pack reads as stale.
 
@@ -113,8 +115,9 @@ Adopted from `kanagawa.nvim`'s `lua/kanagawa/themes.lua`. No pack has needed a r
   so templates need no appearance conditionals. Where a theme lacks a shade, steps collapse onto the nearest one.
 - `{{dark}}` is the one appearance flag, for delta. It is a string because `paths(scalars)` drops a `false` leaf.
   Foot names its `[colors-dark]` / `[colors-light]` section with `{{appearance}}` instead.
-- `templates/foot.ini.tpl` is itself a chezmoi template. chezmoi reads the installed foot version
-  and emits the old `[colors]` layout for foot below 1.26. Rerun `chezmoi apply` after a foot upgrade.
+- `apps/foot.sh` reads the installed foot version and selects the legacy layout below 1.26.
+  Missing or unparseable versions use the current layout.
+  Run `theme reload` after a foot upgrade to regenerate the active config.
 - `ui.pmenu` and `ui.float` are omitted as neovim-only. `syn.storage` is the one addition;
   a theme that draws no line gives it the `syn.keyword` value.
 - `chrome` is the only group not from upstream. Every entry must be justified by a value the pack's app files already had.

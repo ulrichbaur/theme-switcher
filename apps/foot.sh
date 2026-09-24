@@ -1,4 +1,44 @@
 # shellcheck shell=bash
+
+# theme_foot_layout: choose the config layout supported by the installed foot.
+# Missing or unparsable version output uses the current layout.
+theme_foot_layout() {
+  local output major minor
+
+  if ! command -v foot >/dev/null 2>&1; then
+    printf 'modern\n'
+    return
+  fi
+  if ! output="$(foot --version 2>/dev/null)"; then
+    printf 'modern\n'
+    return
+  fi
+  if [[ ! "$output" =~ ([0-9]+)\.([0-9]+)\.[0-9]+ ]]; then
+    printf 'modern\n'
+    return
+  fi
+
+  major=$((10#${BASH_REMATCH[1]}))
+  minor=$((10#${BASH_REMATCH[2]}))
+  if ((major > 1 || (major == 1 && minor >= 26))); then
+    printf 'modern\n'
+  else
+    printf 'legacy\n'
+  fi
+}
+
+# theme_foot_render TEMPLATE COLORS_JSON: render the shared colors and the
+# version-specific section header.
+theme_foot_render() {
+  local tpl="$1" json="$2" layout header_tpl header body
+
+  layout="$(theme_foot_layout)"
+  header_tpl="$TEMPLATES_DIR/foot-${layout}-header.tpl"
+  header="$(theme_render "$header_tpl" "$json")" || return 1
+  body="$(theme_render "$tpl" "$json")" || return 1
+  printf '%s\n\n%s\n' "$header" "$body"
+}
+
 # foot is pull-based and has no reload hook, deliberately: SIGUSR1/SIGUSR2
 # switch between the [colors-dark]/[colors-light] sections foot parsed at
 # startup, they do not make it re-read foot.ini. A window therefore keeps the
