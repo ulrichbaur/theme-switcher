@@ -10,6 +10,27 @@ theme apply <pack-id>
   → each app.reload()        # best-effort live update
 ```
 
+## Install
+
+The tool targets Linux. It needs bash, GNU coreutils and `jq`.
+Clone the repository anywhere and put `bin/theme` on your `PATH`:
+
+```bash
+git clone https://github.com/ulrichbaur/theme-switcher.git ~/.local/share/theme-switcher
+ln -s ~/.local/share/theme-switcher/bin/theme ~/.local/bin/theme
+theme apply rose-pine
+```
+
+Then point each app's config at its active file (see [Wiring](#wiring)).
+`theme doctor` reports which apps are not wired yet.
+
+To work on the repository, enable the pre-commit hook and run the suite:
+
+```bash
+git config core.hooksPath .githooks
+tests/run.sh
+```
+
 ## Layout
 
 ```text
@@ -54,7 +75,8 @@ Requires bash and `jq`. App executables are optional; absent apps skip their rel
 | `THEME_KITTY_SOCKET_GLOB` | kitty socket glob (default `/tmp/kitty-*`, must match `listen_on` in `kitty.conf`) |
 | `THEME_NO_RELOAD` | install without running reload hooks |
 
-The state root is fixed at `~/.config/theme`; every consumer config hardcodes it.
+The state root is `$XDG_CONFIG_HOME/theme`, which defaults to `~/.config/theme`.
+Every consumer config hardcodes it, so this README writes it as `~/.config/theme`.
 
 ## App contract
 
@@ -72,6 +94,7 @@ theme_<name>_doctor                          # state the pack cannot describe
 ```
 
 `foot` has a render hook for its version-specific config layout.
+`lazygit` has a render hook that gives the global git `user.name` its own author colour.
 `bat` has an install hook that registers the theme in bat's cache.
 Every app gets its file written on every apply, so `active/` always describes one pack.
 `theme doctor` re-renders the current pack and compares, so an edited pack reads as stale.
@@ -120,7 +143,7 @@ Adopted from `kanagawa.nvim`'s `lua/kanagawa/themes.lua`. No pack has needed a r
   Run `theme reload` after a foot upgrade to regenerate the active config.
 - `ui.pmenu` and `ui.float` are omitted as neovim-only. `syn.storage` is the one addition;
   a theme that draws no line gives it the `syn.keyword` value.
-- `chrome` is the only group not from upstream. Every entry must be justified by a value the pack's app files already had.
+- `chrome` is the only group not from upstream. The pack's `README.md` gives the reason for each entry.
 
 ### Three levers: family, variant, appearance
 
@@ -154,16 +177,62 @@ Leave gaps between values.
 ```
 
 The switcher owns `~/.config/theme/**` plus `~/.config/bat/themes/theme-switcher.tmTheme`.
-Chezmoi-managed app configs include the active files.
+Your app configs include the active files; the switcher never edits them.
 
 ## Wiring
 
+Each app reads its file from `~/.config/theme/active/`.
+Add one line per app you use:
+
+| App | Config file | Line |
+|---|---|---|
+| kitty | `kitty.conf` | `include ~/.config/theme/active/kitty.conf` |
+| foot | `foot.ini` | `include=~/.config/theme/active/foot.ini` |
+| ghostty | `config` | `theme = /home/<user>/.config/theme/active/ghostty.theme` |
+| tmux | `tmux.conf` | `source-file -q ~/.config/theme/active/tmux.conf` |
+| delta | git config, after `[delta]` | `[include]` with `path = ~/.config/theme/active/delta.gitconfig` |
+| bat | `bat/config` | `--theme="theme-switcher"` |
+| lazygit | shell profile | `export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml,$HOME/.config/theme/active/lazygit.yml"` |
+| waybar | `style.css` | `@import url("../theme/active/waybar.css");` |
+| pi | `settings.json` | `"themes": ["~/.config/theme/active/pi.json"]` and `"theme": "theme-switcher"` |
+
+Live reload for kitty needs remote control on a per-process socket:
+
+```text
+allow_remote_control socket-only
+listen_on unix:/tmp/kitty-{kitty_pid}
+```
+
+`active/waybar.css` only defines named colours (`@bar-bg`, `@surface`, `@text`, `@muted`, `@accent`, `@warning`, `@critical`, `@border`).
+Your `style.css` sets the layout and uses them.
+
+Neovim needs each family's colorscheme plugin:
+[rose-pine/neovim](https://github.com/rose-pine/neovim),
+[sainnhe/everforest](https://github.com/sainnhe/everforest),
+[rebelot/kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim),
+[kepano/flexoki-neovim](https://github.com/kepano/flexoki-neovim) and
+[miikanissi/modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim).
+Load the active file once the plugins are loaded, for example from `init.lua`:
+
+```lua
+local active = (vim.env.XDG_CONFIG_HOME or vim.env.HOME .. "/.config") .. "/theme/active/nvim.lua"
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = vim.schedule_wrap(function()
+    if vim.fn.filereadable(active) == 1 then
+      local ok, err = pcall(dofile, active)
+      if not ok then vim.notify(tostring(err), vim.log.levels.ERROR) end
+    end
+  end),
+})
+```
+
+A running Neovim picks up a new pack with `:luafile ~/.config/theme/active/nvim.lua`.
 Bat keeps a static `--theme="theme-switcher"`; an apply replaces that cached theme.
 Pi loads `active/pi.json` under the same stable name and watches it.
-Neovim loads `active/nvim.lua` on startup; `:UserTheme` reloads it.
 Foot parses colours at startup and cannot re-read them, so a window keeps the pack it opened with.
 
-`theme doctor` probes what `chezmoi status` cannot see:
+`theme doctor` also probes state outside the config files:
 bat's cache, git's resolution of `delta.*`, a kitty socket, and `LG_CONFIG_FILE` in the current shell.
 
 ## Design notes
@@ -178,5 +247,19 @@ bat's cache, git's resolution of `delta.*`, a kitty socket, and `LG_CONFIG_FILE`
 
 - More app modules (starship, bottom, yazi); fzf picker UI.
 - No `nvim.lua` template: it would need treesitter and semantic-token roles plus `ui.pmenu` and `ui.float`.
-- `.githooks/pre-commit` runs `theme check` on template or `colors.json` changes;
-  a chezmoi run-once script sets `core.hooksPath`.
+
+## License
+
+The tool is released under the MIT license; see `LICENSE`.
+
+The colour themes belong to their authors.
+Each pack's palette and role mapping come from the projects below, under their own licenses.
+Each pack's `README.md` names the exact files it draws on.
+
+| Family | Sources | License |
+|---|---|---|
+| everforest | [sainnhe/everforest](https://github.com/sainnhe/everforest) | MIT |
+| flexoki | [kepano/flexoki](https://github.com/kepano/flexoki), [kepano/flexoki-neovim](https://github.com/kepano/flexoki-neovim) | MIT |
+| kanagawa | [rebelot/kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) | MIT |
+| modus | [protesilaos/modus-themes](https://github.com/protesilaos/modus-themes), [miikanissi/modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim) | GPL-3.0-or-later, GPL-3.0 |
+| rose-pine | [rose-pine/neovim](https://github.com/rose-pine/neovim) | MIT |

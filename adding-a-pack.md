@@ -5,8 +5,8 @@
 ## The procedure
 
 1. Find upstream's palette **and** its role mapping.
-   The nvim port under `~/.local/share/nvim/site/pack/core/opt/` is authoritative;
-   rose-pine's directory is `neovim`. Without a plugin, `curl` the source from GitHub.
+   The theme's Neovim port is authoritative; rose-pine's is the `rose-pine/neovim` repository.
+   Read its source from your plugin directory, or fetch it from GitHub.
 2. Import the complete palette into `colors.json`, verbatim names, lowercase hex (see below).
 3. Write the role mapping from upstream's own definitions.
    Where upstream contradicts itself, prefer the layer closest to this variant's intent.
@@ -53,7 +53,7 @@ Unclaimed colours are normal.
 
 ## Traps
 
-- **Templates are `.tpl`, never `.tmpl`.** chezmoi would render `.tmpl` with its own engine.
+- **Templates are `.tpl`, never `.tmpl`.** Dotfile managers such as chezmoi render `.tmpl` files with their own engine.
 - **`paths(scalars)` drops a `false` leaf** (jq 1.8 removed `leaf_paths`). Booleans are `"true"`/`"false"` strings.
 - **`theme_die` inside a substitution does not stop the caller.** See the note above it in `lib/common.sh`.
 - **Never add a `README.md.tpl`.** It would turn the pack's prose into generated output.
