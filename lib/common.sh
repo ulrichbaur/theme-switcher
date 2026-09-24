@@ -4,7 +4,7 @@
 : "${XDG_CONFIG_HOME:=$HOME/.config}"
 
 # Every consumer config (foot.ini, kitty.conf, tmux.conf, git config, ghostty,
-# the nvim plugin) hardcodes this path.
+# the Neovim config) hardcodes this path.
 STATE_DIR="$XDG_CONFIG_HOME/theme"
 ACTIVE_DIR="$STATE_DIR/active"
 PACKS_DIR="$ROOT/packs"

@@ -1,5 +1,4 @@
 # {{name}}: rendered by `theme apply`. Edit templates/tmux.conf.tpl.
-# Uses the pack accent consistently; no host-specific color dependency.
 
 set -g status-style bg=default,fg={{ui.fg}}
 set -g status-left-style fg={{ui.bg}},bg={{chrome.accent}}

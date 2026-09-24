@@ -11,7 +11,7 @@ theme_kitty_addresses() {
   local -a addresses=()
 
   [[ -n "${KITTY_LISTEN_ON:-}" ]] && addresses+=("$KITTY_LISTEN_ON")
-  # Must match `listen_on` in ~/.config/kitty/kitty.conf.
+  # Must match `listen_on` in kitty.conf.
   socket_glob="${THEME_KITTY_SOCKET_GLOB:-/tmp/kitty-*}"
   while IFS= read -r socket; do
     [[ -S "$socket" && -O "$socket" ]] || continue

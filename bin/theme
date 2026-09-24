@@ -2,7 +2,7 @@
 # theme: multi-app theme switcher (pack-based, app plugins)
 set -euo pipefail
 
-# Resolve symlinks first: ~/.local/bin/theme links here.
+# Resolve symlinks first: a link on PATH may point here.
 ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 export ROOT
 

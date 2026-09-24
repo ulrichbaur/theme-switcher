@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 RESET = "\033[0m"
@@ -16,9 +17,10 @@ def load_pack(pack_arg: str | None) -> dict:
         if not colors_file.is_file():
             colors_file = packs_dir / pack_arg / "colors.json"
     else:
-        current_file = Path.home() / ".config/theme/current"
+        config_home = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        current_file = config_home / "theme/current"
         if not current_file.is_file():
-            raise SystemExit("No pack given and ~/.config/theme/current does not exist")
+            raise SystemExit(f"No pack given and {current_file} does not exist")
         colors_file = packs_dir / current_file.read_text().strip() / "colors.json"
 
     if not colors_file.is_file():

@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Ghostty reads the selected vendored theme directly from active/ghostty.theme.
+# Ghostty's `theme` option points at active/ghostty.theme.
 
 theme_ghostty_reload() {
   theme_have ghostty || return 0
