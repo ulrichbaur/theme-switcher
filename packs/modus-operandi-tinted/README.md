@@ -7,8 +7,7 @@ Upstream: [protesilaos/modus-themes](https://github.com/protesilaos/modus-themes
 
 Modus is an Emacs theme. Both the colours and the mapping here come from
 [miikanissi/modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim)
-(GPL-3.0 as well), which transcribes Protesilaos Stavrou's palette and is where
-this pack's hand-maintained files were generated from in the first place. Modus
+(GPL-3.0 as well), which transcribes Protesilaos Stavrou's palette. Modus
 targets WCAG AAA contrast (at least 7:1 against the background), which is the
 constraint behind most of its choices.
 
@@ -71,9 +70,8 @@ and `diff.delete` are `tinted_*`.
 
 **`chrome.cursor` is `fg_main`, and upstream has three opinions about it.** The
 tinted variant sets `colors.cursor` to `red`, `extras/bat.lua` uses `fg_dim` for
-the caret, and `extras/kitty.lua` uses `fg_main`. The terminal generator wins: it
-is what the hand-maintained files carried, and what a cursor has to be readable
-against.
+the caret, and `extras/kitty.lua` uses `fg_main`. The terminal generator wins,
+since `chrome.cursor` is a terminal cursor.
 
 **`ui.bg_search` is `bg_magenta_intense`.** Upstream's selection colour is a
 lavender (`#dfa0f0`), not a yellow, and it drives terminal selection, bat's
@@ -83,7 +81,7 @@ separate `bg_yellow_intense`, which our template has no role for.
 **`chrome.accent` is `blue_warmer`, `accent_alt` is `blue`.** Modus names a whole
 accent ladder (`accent_light`, `accent`, `accent_darker`, `accent_dark`); these are
 its middle two. `accent` is what `extras/kitty.lua` uses for the active window
-border. The hand-maintained tmux and lazygit files used `blue` for both.
+border.
 
 **`syn.special3` is `yellow_faint`.** The role covers `invalid` and escape
 characters, which upstream colours differently: `comment` and `yellow_faint`

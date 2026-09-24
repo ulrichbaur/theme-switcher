@@ -11,7 +11,7 @@ in one flat namespace, so the whole table is what "the palette" means.
 
 The role mapping is upstream `lua/kanagawa/themes.lua`, the `dragon` function,
 reproduced verbatim. `ui.pmenu` and `ui.float` are omitted as neovim-only, since
-nvim is still hand-maintained.
+`nvim.lua` has no template.
 
 ## Non-obvious mappings
 

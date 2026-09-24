@@ -56,5 +56,5 @@ the background rather than above it. That is upstream's choice, kept as-is. `ter
 `term.17` are `orange-400` and `orange-600`, orange being the hue ANSI has no slot
 for, in the same normal/bright order as the rest of the row.
 
-**`chrome.accent` is `blue-600`.** What the hand-maintained tmux, lazygit and delta
-files used. `chrome.search` is `yellow-600`, also upstream's `Search` background.
+**`chrome.accent` is `blue-600`.** `chrome.search` is `yellow-600`, also upstream's
+`Search` background.

@@ -19,8 +19,8 @@ themes leave to convention: `error`/`warn`/`info`/`hint`/`ok` map straight onto
 ## Non-obvious mappings
 
 **`vcs.added` is `foam`, not `pine`.** Upstream's `git_add` is `foam`: Rosé Pine
-does not treat additions as green. The hand-maintained delta file used `pine`,
-presumably reasoning from the ANSI green slot. Upstream wins; `chrome.accent` is
+does not treat additions as green. `pine` would follow the ANSI green slot, but
+upstream wins; `chrome.accent` is
 also `foam`, so delta's file header and its added lines now share a hue, which is
 mild enough next to a coloured background wash.
 
@@ -54,10 +54,8 @@ brights-repeat-normals convention.
 
 **`chrome` is not upstream.** `chrome.url` is `iris` (upstream's `link` group) and
 `chrome.search` is `gold` (its `Search` background). `chrome.accent` and
-`chrome.accent_alt` are both `foam`, one accent throughout, as the
-hand-maintained tmux and lazygit files had it; upstream's own kitty theme uses
-`pine` for the active border instead.
+`chrome.accent_alt` are both `foam`, one accent throughout; upstream's own kitty
+theme uses `pine` for the active border instead.
 
-**foot loses its `flash` colour.** The hand-maintained file set foot's visual-bell
-colour to `gold`. No other pack sets it and no role means "bell", so the template
-does not emit it.
+**foot has no `flash` colour.** No role means "bell", so the template does not
+emit foot's visual-bell colour.

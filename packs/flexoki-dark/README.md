@@ -81,6 +81,5 @@ from the neutral ramp. `term.16` and `term.17` are `orange-600` and `orange-400`
 orange is the hue ANSI has no slot for, as in the kanagawa and everforest packs.
 Purple has no slot either, but it earns its keep as `syn.number`.
 
-**`chrome` is not upstream.** `chrome.accent` is `blue-400`, matching what the
-hand-maintained tmux, lazygit and delta files used; `chrome.search` is
+**`chrome` is not upstream.** `chrome.accent` is `blue-400`; `chrome.search` is
 `yellow-400`, which is also upstream's `Search` background.
