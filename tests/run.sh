@@ -288,6 +288,36 @@ case_foot_render() {
   return "$rc"
 }
 
+lazygit_authors_with() (
+  export GIT_CONFIG_GLOBAL="$1"
+  theme_lazygit_render "$SRC/templates/lazygit.yml.tpl" \
+    "$SRC/packs/rose-pine/colors.json" \
+    | sed -n '/authorColors:/,/theme:/p' | sed '1d;$d'
+)
+
+# The git user comes from the global config alone, so the case points
+# GIT_CONFIG_GLOBAL at a file it writes. A quote in the name has to survive YAML's
+# single-quoted form.
+case_lazygit_render() {
+  local rc=0 saved_templates="$TEMPLATES_DIR"
+  local named="$TMP/gitconfig-named" empty="$TMP/gitconfig-empty"
+  TEMPLATES_DIR="$SRC/templates"
+  printf '[user]\n\tname = Jo O'\''Hara\n' >"$named"
+  : >"$empty"
+
+  assert_eq "lazygit: the git user takes chrome.accent, everyone else chrome.author" \
+    "$(lazygit_authors_with "$named")" \
+    "    'Jo O''Hara': '#9ccfd8'
+    '*': '#ebbcba'" || rc=1
+
+  assert_eq "lazygit: no user.name leaves the wildcard alone" \
+    "$(lazygit_authors_with "$empty")" \
+    "    '*': '#ebbcba'" || rc=1
+
+  TEMPLATES_DIR="$saved_templates"
+  return "$rc"
+}
+
 case_grid() {
   local rc=0
   local -a ring=()
@@ -788,6 +818,7 @@ case_smoke() {
 printf 'theme-switcher\n\n'
 run_case "render: placeholders and failures" case_render
 run_case "foot: version-specific config layout" case_foot_render
+run_case "lazygit: author colours" case_lazygit_render
 run_case "index: what a pack set is refused for" case_index
 run_case "grid: sibling, family, ring" case_grid
 run_case "resolve" case_resolve

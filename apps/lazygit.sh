@@ -2,6 +2,28 @@
 # Lazygit merges its regular config with the generated theme override via
 # LG_CONFIG_FILE. This keeps behavior/keybindings in the user-owned config.
 
+# theme_lazygit_render TEMPLATE COLORS_JSON: the template, plus an author colour
+# for the global git user.name, so the user's own commits take chrome.accent.
+# Without a user.name, every author takes chrome.author.
+theme_lazygit_render() {
+  local tpl="$1" json="$2" out user accent line
+  local wildcard="    '*':" quote="'"
+
+  out="$(theme_render "$tpl" "$json")" || return 1
+  user=""
+  theme_have git && user="$(git config --global user.name 2>/dev/null || true)"
+  if [[ -z "$user" ]]; then
+    printf '%s\n' "$out"
+    return 0
+  fi
+
+  accent="$(theme_render <(printf '%s' '{{chrome.accent}}') "$json")" || return 1
+  # YAML single quotes escape a quote by doubling it.
+  user="${user//$quote/$quote$quote}"
+  line="    '$user': '$accent'"$'\n'"$wildcard"
+  printf '%s\n' "${out/"$wildcard"/"$line"}"
+}
+
 theme_lazygit_doctor() {
   # The live environment is the only thing that matters here: lazygit reads
   # LG_CONFIG_FILE from the shell it inherits, so a shell started before the
