@@ -13,10 +13,7 @@ RENDER="$HERE/fixtures/render"
 
 command -v jq >/dev/null || { printf 'jq is required\n' >&2; exit 1; }
 
-# The launcher is bin/theme once deployed and bin/executable_theme in the chezmoi
-# source tree, and the suite is meant to run in either.
 THEME_BIN="$SRC/bin/theme"
-[[ -x "$THEME_BIN" ]] || THEME_BIN="$SRC/bin/executable_theme"
 [[ -x "$THEME_BIN" ]] || { printf 'no theme launcher under %s/bin\n' "$SRC" >&2; exit 1; }
 
 TMP="$(mktemp -d)"
