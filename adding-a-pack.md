@@ -25,30 +25,29 @@ a missing or duplicate value refuses the whole pack set.
 
 `palette` is as complete as upstream's own namespace:
 
-- **One flat table** (kanagawa, flexoki): import all of it, other variants included.
-- **Per-variant slices with colliding keys** (everforest, rose-pine): import the pack's own slice,
+- **One flat table** (kanagawa): import all of it, other variants included.
+- **Per-variant slices with colliding keys** (rose-pine): import the pack's own slice,
   plus the other appearance of the same variant under a `light_*` or `dark_*` prefix.
-  everforest's dark packs need it because ANSI 8 to 15 come from the light slice.
 - **Not carried:** other renderings of the same appearance. Each is a pack of its own.
 
 Unclaimed colours are normal.
 
 ## What to watch for
 
-- **Upstream terminal mappings are often unusable.** everforest's bright row repeats the normal row;
-  the packs build 8 to 15 from the light variant instead. Check `term` before trusting it.
+- **Upstream terminal mappings are often unusable.** A bright row may repeat the normal row.
+  Check `term` before trusting it.
 - **A vendored app file can disagree with its own upstream.** Prefer upstream; note it in the pack README.
 - **The `bg_m*`/`bg_p*` scale may bottom out at either end.** Say which steps collapse, and onto what.
 - **A pack may have no diff backgrounds.** Rosé Pine blends them, so its `diff` roles are hex literals.
 - **Measure background steps against the `ui.bg` the pack actually uses.**
-  everforest-light on `bg_dim` looked compressed and needed hacks; on `bg0` the plain steps were right.
+  Measured against another background, the steps can look compressed and invite hacks.
 - **Upstream may contradict itself.** modus sets `keyword` twice; the packs follow the nvim port and note the loser.
 - **A theme's own app files outrank the plugin where they overlap.**
-  modus ships `extras/`; everforest's author published an Alacritty gist that settled `ui.bg` and ANSI 0 to 7.
+  modus ships `extras/`.
   A third-party port is only a data point. rose-pine has neither.
-- **A variant may be an override set, not a table.** All eight modus packs share one palette;
+- **A variant may be an override set, not a table.** All four modus packs share one palette;
   they differ only in which keys the roles name.
-- **A light/dark pair may invert cleanly (flexoki) or not at all (Rosé Pine).**
+- **A light/dark pair may not invert at all (Rosé Pine).**
   The background ladder in particular has to be re-derived per appearance.
 
 ## Traps
@@ -71,10 +70,8 @@ while `syn.parameter` stays `cyan`. It follows upstream.
 
 | Family | Present | Upstream also has |
 |---|---|---|
-| `everforest` | `hard`, `medium`, `soft` | |
-| `flexoki` | `-` | |
 | `kanagawa` | `wave`, `dragon`, `lotus` | |
-| `modus` | `-`, `tinted`, `deuteranopia`, `tritanopia` | |
+| `modus` | `-`, `tinted` | `deuteranopia`, `tritanopia` |
 | `rose-pine` | `main`, `dawn`, `moon` | |
 
 `kanagawa` and `rose-pine` have two dark variants against one light one,

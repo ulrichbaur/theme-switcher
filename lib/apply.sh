@@ -148,7 +148,7 @@ theme_step() {
 }
 
 # Move the variant lever: hold family and appearance, step to the family's next
-# rendering (everforest hard → medium → soft, modus plain → tinted). Unlike
+# rendering (kanagawa wave → dragon, modus plain → tinted). Unlike
 # cycle, which walks every pack of the current appearance, this stays inside the
 # theme you already chose.
 theme_cycle_variant() {

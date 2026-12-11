@@ -5,8 +5,8 @@
 # appearance, family, variant, priority. One file per pack, so the two can never
 # disagree.
 #
-# A pack is addressed by three independent levers: family (everforest, modus),
-# variant (hard, tinted, wave: upstream's alternative renderings) and
+# A pack is addressed by three independent levers: family (kanagawa, modus),
+# variant (tinted, wave, moon: upstream's alternative renderings) and
 # appearance (light/dark). Together they identify a pack uniquely; each one
 # alone is what toggle and the variant walk hold fixed or move.
 #

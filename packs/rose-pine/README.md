@@ -7,7 +7,7 @@ Upstream: [rose-pine/neovim](https://github.com/rose-pine/neovim) (main variant,
 
 `variants.main` in `lua/rose-pine/palette.lua` for the colours, and the highlight
 table in `lua/rose-pine.lua` plus the `groups` defaults in
-`lua/rose-pine/config.lua` for the mapping. Unlike everforest, this palette is
+`lua/rose-pine/config.lua` for the mapping. Unlike plain colour names, this palette is
 already role-named (`love`, `gold`, `rose`, `pine`, `foam`, `iris`, `leaf`), so
 `syn` is a transcription of upstream's own group definitions rather than a
 reading of shades.
@@ -44,8 +44,8 @@ colour) sits below it on the scale and takes `bg_gutter`; `bg_p2` continues onto
 integration's documentation background. It stays in the palette as the shade
 between `surface` and `overlay`, available if a role needs it.
 
-**Brights repeat the normals.** That is upstream's terminal spec, not an accident
-of the kind everforest has: only bright black differs, `overlay` → `muted`. Note
+**Brights repeat the normals.** That is upstream's terminal spec, not an accident:
+only bright black differs, `overlay` → `muted`. Note
 that `pine` fills the green slot and `rose` the cyan one.
 
 **`term.16` and `term.17` are both `leaf`.** `leaf` is the one accent ANSI has no

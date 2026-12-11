@@ -45,11 +45,7 @@ emits.
 no `ok` or `success` entry in its palette: its signalling mappings are `err`, `warning`
 and `info`, and the `success` *face* is `:foreground ,info`. `ok` exists because
 neovim has a `DiagnosticOk` to fill, so it is the port that decides it, and this pack
-and the other three plain and tinted packs take its `green_cooler`. Where the port
-states nothing is the two colour-vision variants: both override sets reassign `error`,
-`warning`, `info` and `success` and skip `ok`, so `modus-operandi-deuteranopia` and
-`modus-operandi-tritanopia` follow the theme's own intent instead, and give their
-reasons.
+and the other three plain and tinted packs take its `green_cooler`.
 
 **Comments are dark red.** `comment` resolves to `tinted_red_faint` (`#7f0000`),
 upstream's choice for the tinted variants specifically, and unlike any other pack
@@ -58,9 +54,8 @@ here. `syn.deprecated` follows it, since upstream's bat theme colours
 
 **`syn.keyword` and `syn.storage` genuinely differ.** `Keyword` is `blue` while
 `StorageClass`, `Structure`, `Statement`, `Conditional`, `Repeat` and `Exception`
-are `magenta_cooler`. Modus draws the line the opposite way round from everforest,
-which separates control flow from declarations; here it is the *bare* keyword
-that stands apart from both.
+are `magenta_cooler`. Themes that draw a line usually separate control flow from
+declarations; Modus instead sets the *bare* keyword apart from both.
 
 **`diff.change` and `diff.text` are both `bg_changed`.** `theme.lua` sets
 `DiffChange` and `DiffText` to the same background, so the pack does too rather
@@ -97,6 +92,5 @@ variant through `setup()` instead.
 ## Sibling packs
 
 `modus-operandi`, `modus-vivendi` and `modus-vivendi-tinted` are the other three
-corners of the same theme, and the `deuteranopia` and `tritanopia` pairs are the same
-grid at two further variants. All eight share this README's provenance; each records
+corners of the same theme. All four share this README's provenance; each records
 only its own deviations.

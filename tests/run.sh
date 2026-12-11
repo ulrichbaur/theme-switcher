@@ -625,7 +625,7 @@ case_staging() {
   cp "$SRC"/templates/*.tpl "$TEMPLATES_DIR/"
 
   expect_real_pack rose-pine "$TMP/want-a" || rc=1
-  expect_real_pack flexoki-dark "$TMP/want-b" || rc=1
+  expect_real_pack kanagawa-wave "$TMP/want-b" || rc=1
 
   mkdir -p "$ACTIVE_DIR"
   theme_apps_install "$PACKS_DIR/rose-pine"
@@ -634,13 +634,13 @@ case_staging() {
   # Match on the filename: theme_render names the template, and that name is not
   # localised the way a cp or jq error would be.
   assert_dies "install: an unrenderable template fails the apply" "kitty.conf" \
-    theme_apps_install "$PACKS_DIR/flexoki-dark" || rc=1
+    theme_apps_install "$PACKS_DIR/kanagawa-wave" || rc=1
 
   assert_eq "install: a failed render leaves active/ on the previous pack" \
     "$(active_differs_from "$TMP/want-a")" "" || rc=1
 
   cp "$SRC/templates/kitty.conf.tpl" "$TEMPLATES_DIR/kitty.conf.tpl"
-  theme_apps_install "$PACKS_DIR/flexoki-dark"
+  theme_apps_install "$PACKS_DIR/kanagawa-wave"
   assert_eq "install: the next apply recovers every file" \
     "$(active_differs_from "$TMP/want-b")" "" || rc=1
   assert_eq "install: staging does not outlive a good apply" \

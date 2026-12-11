@@ -23,8 +23,7 @@ against the background.
 `syn`, `vcs`, `diff`, `diag`, `term`, `chrome`) names the same keys; only the table
 behind them changes. Modus keeps both appearances in separate tables under the
 *same* key names, so an appearance is a palette swap and nothing else. Compare the
-rose-pine pair, whose background ladder had to be re-derived, or the flexoki pair,
-where every role moved a step along the ramp.
+rose-pine pair, whose background ladder had to be re-derived.
 
 That also means the contrast ordering holds without adjustment: `bg_main`
 (`#000000`) → `bg_dim` (`#1e1e1e`) → `bg_inactive` (`#282828`) runs away from the

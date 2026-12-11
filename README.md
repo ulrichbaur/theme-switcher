@@ -149,7 +149,7 @@ Adopted from `kanagawa.nvim`'s `lua/kanagawa/themes.lua`. No pack has needed a r
 
 | Lever | Examples | Moved by |
 |---|---|---|
-| `family` | `everforest`, `modus`, `rose-pine` | `theme cycle`, `theme apply <id>` |
+| `family` | `kanagawa`, `modus`, `rose-pine` | `theme cycle`, `theme apply <id>` |
 | `variant` | `hard`, `tinted`, `wave`, `main` | `theme variant` |
 | `appearance` | `light`, `dark` | `theme toggle` |
 
@@ -208,9 +208,7 @@ Your `style.css` sets the layout and uses them.
 
 Neovim needs each family's colorscheme plugin:
 [rose-pine/neovim](https://github.com/rose-pine/neovim),
-[sainnhe/everforest](https://github.com/sainnhe/everforest),
-[rebelot/kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim),
-[kepano/flexoki-neovim](https://github.com/kepano/flexoki-neovim) and
+[rebelot/kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) and
 [miikanissi/modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim).
 Load the active file once the plugins are loaded, for example from `init.lua`:
 
@@ -258,8 +256,6 @@ Each pack's `README.md` names the exact files it draws on.
 
 | Family | Sources | License |
 |---|---|---|
-| everforest | [sainnhe/everforest](https://github.com/sainnhe/everforest) | MIT |
-| flexoki | [kepano/flexoki](https://github.com/kepano/flexoki), [kepano/flexoki-neovim](https://github.com/kepano/flexoki-neovim) | MIT |
 | kanagawa | [rebelot/kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim) | MIT |
 | modus | [protesilaos/modus-themes](https://github.com/protesilaos/modus-themes), [miikanissi/modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim) | GPL-3.0-or-later, GPL-3.0 |
 | rose-pine | [rose-pine/neovim](https://github.com/rose-pine/neovim) | MIT |

@@ -19,7 +19,7 @@ neovim-only, and `nvim.lua` has no template.
 **`syn.keyword` and `syn.storage` are the same colour.** Upstream gives
 `statement` and `keyword` a single value and draws no line between control flow
 and declarations, so both roles resolve to `oniViolet`. Packs that do make the
-distinction (everforest, for one) set them differently.
+distinction (modus, for one) set them differently.
 
 **`syn.variable` is `none`.** Upstream's own value. Variables inherit the
 default foreground rather than being coloured.
