@@ -55,14 +55,27 @@ theme_kitty_reload() {
 theme_kitty_doctor() {
   # Probe the running instances rather than kitty.conf: a window started before
   # listen_on / allow_remote_control were set has no socket, which is the
-  # failure that actually breaks live reload.
-  local address reachable=0 total=0
+  # failure that actually breaks live reload. With no kitty running there is
+  # nothing to probe, so the config is all there is to check.
+  local address reachable=0 total=0 conf
   theme_have kitty || { theme_doctor_line kitty SKIP "kitty not installed"; return; }
 
   while IFS= read -r address; do
     ((total += 1))
     kitty @ --to "$address" ls >/dev/null 2>&1 && ((reachable += 1))
   done < <(theme_kitty_addresses)
+
+  if ((total == 0)) && ! pgrep -x kitty >/dev/null 2>&1; then
+    conf="${XDG_CONFIG_HOME:-$HOME/.config}/kitty/kitty.conf"
+    if grep -qsE '^[[:space:]]*allow_remote_control[[:space:]]+(yes|socket|socket-only|password)' "$conf" \
+      && grep -qsE '^[[:space:]]*listen_on[[:space:]]+unix:' "$conf"; then
+      theme_doctor_line kitty OK "no kitty running; kitty.conf enables remote control"
+    else
+      theme_doctor_line kitty NEED \
+        "no kitty running, and $conf lacks allow_remote_control socket-only or listen_on unix:/tmp/kitty-{kitty_pid}"
+    fi
+    return
+  fi
 
   if ((reachable > 0)); then
     theme_doctor_line kitty OK "remote control reachable ($reachable/$total)"
