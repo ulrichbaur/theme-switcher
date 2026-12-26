@@ -292,7 +292,7 @@ lazygit_authors_with() (
   export GIT_CONFIG_GLOBAL="$1"
   theme_lazygit_render "$SRC/templates/lazygit.yml.tpl" \
     "$SRC/packs/rose-pine/colors.json" \
-    | sed -n '/authorColors:/,/theme:/p' | sed '1d;$d'
+    | sed -n '/authorColors:/,$p' | sed '1d'
 )
 
 # The git user comes from the global config alone, so the case points
@@ -307,12 +307,12 @@ case_lazygit_render() {
 
   assert_eq "lazygit: the git user takes chrome.accent, everyone else chrome.author" \
     "$(lazygit_authors_with "$named")" \
-    "    'Jo O''Hara': '#9ccfd8'
-    '*': '#ebbcba'" || rc=1
+    "      'Jo O''Hara': '#9ccfd8'
+      '*': '#ebbcba'" || rc=1
 
   assert_eq "lazygit: no user.name leaves the wildcard alone" \
     "$(lazygit_authors_with "$empty")" \
-    "    '*': '#ebbcba'" || rc=1
+    "      '*': '#ebbcba'" || rc=1
 
   TEMPLATES_DIR="$saved_templates"
   return "$rc"

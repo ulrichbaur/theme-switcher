@@ -1,7 +1,5 @@
 # {{name}}: rendered by `theme apply`. Edit templates/lazygit.yml.tpl.
 gui:
-  authorColors:
-    '*': '{{chrome.author}}'
   theme:
     activeBorderColor: ['{{chrome.accent}}', bold]
     inactiveBorderColor: ['{{term.8}}']
@@ -15,3 +13,5 @@ gui:
     markedBaseCommitBgColor: ['{{chrome.author}}']
     unstagedChangesColor: ['{{vcs.removed}}']
     defaultFgColor: ['{{ui.fg}}']
+    authorColors:
+      '*': '{{chrome.author}}'

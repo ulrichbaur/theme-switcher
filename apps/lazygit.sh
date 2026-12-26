@@ -7,7 +7,7 @@
 # Without a user.name, every author takes chrome.author.
 theme_lazygit_render() {
   local tpl="$1" json="$2" out user accent line
-  local wildcard="    '*':" quote="'"
+  local wildcard="      '*':" quote="'"
 
   out="$(theme_render "$tpl" "$json")" || return 1
   user=""
@@ -20,7 +20,7 @@ theme_lazygit_render() {
   accent="$(theme_render <(printf '%s' '{{chrome.accent}}') "$json")" || return 1
   # YAML single quotes escape a quote by doubling it.
   user="${user//$quote/$quote$quote}"
-  line="    '$user': '$accent'"$'\n'"$wildcard"
+  line="      '$user': '$accent'"$'\n'"$wildcard"
   printf '%s\n' "${out/"$wildcard"/"$line"}"
 }
 
