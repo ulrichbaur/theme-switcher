@@ -194,6 +194,7 @@ Add one line per app you use:
 | bat | `bat/config` | `--theme="theme-switcher"` |
 | lazygit | shell profile | `export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml,$HOME/.config/theme/active/lazygit.yml"` |
 | waybar | `style.css` | `@import url("../theme/active/waybar.css");` |
+| mako | `config`, after the global options | `include=~/.config/theme/active/mako.conf` |
 | pi | `settings.json` | `"themes": ["~/.config/theme/active/pi.json"]` and `"theme": "theme-switcher"` |
 
 Live reload for kitty needs remote control on a per-process socket:
