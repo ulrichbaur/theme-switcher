@@ -14,6 +14,9 @@
 #                                    extra work after the default copy, for an
 #                                    app that cannot read active/ directly
 #   theme_<name>_reload              live-reload running instances
+#   theme_<name>_validate file       check a rendered file against the app's
+#                                    own schema, for `theme check`; return 0
+#                                    when the check cannot run
 #   theme_<name>_doctor              state the pack cannot describe: a stale
 #                                    cache, an unreachable socket, a config the
 #                                    app moved upstream

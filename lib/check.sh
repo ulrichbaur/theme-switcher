@@ -5,7 +5,8 @@
 # colors.json, so there is no committed output that can go stale and no build
 # step to forget. What remains are the two questions that answers:
 #
-#   theme check     does every pack still render?   (all of them, ~1s)
+#   theme check     does every pack still render, and pass each app's own
+#                   schema?                         (all of them, a few seconds)
 #   theme preview   what does a pack render to?     (a dir you can diff)
 #
 # `check` matters because a pack is only rendered when someone applies it. An
@@ -18,18 +19,28 @@ theme_pack_into() {
   ( theme_materialize "$PACKS_DIR/$1" "$2" )
 }
 
-# theme_check [PACK_ID]: render one pack, or every pack, to a throwaway dir and
-# report whichever fails.
+# theme_validate_dir DIR: run every app's validate hook on its file in DIR.
+theme_validate_dir() {
+  local dir="$1" app rc=0
+  for app in "${THEME_APPS[@]}"; do
+    theme_app_hook "$app" validate || continue
+    "theme_${app}_validate" "$dir/${THEME_APP_FILES[$app]}" || rc=1
+  done
+  return "$rc"
+}
+
+# theme_check [PACK_ID]: render one pack, or every pack, to a throwaway dir,
+# check the files against the apps' own schemas, and report whichever fails.
 theme_check() {
   local target="${1:-}" tmp rc=0 id
   [[ -z "$target" ]] || target="$(theme_resolve_pack "$target")"
 
   tmp="$(mktemp -d)"
   while IFS= read -r id; do
-    if theme_pack_into "$id" "$tmp/$id"; then
+    if theme_pack_into "$id" "$tmp/$id" && theme_validate_dir "$tmp/$id"; then
       theme_log "ok $id"
     else
-      # theme_render has already said which template and which placeholder.
+      # theme_render or the validate hook has already said what failed.
       theme_err "failed: $id"
       rc=1
     fi

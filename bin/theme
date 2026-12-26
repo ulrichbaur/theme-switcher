@@ -26,7 +26,7 @@ Usage:
   theme variant             Apply the family's next variant, same appearance
   theme cycle               Apply next theme with the current appearance
   theme doctor              Check active files and live app state
-  theme check [<id>]        Fail if any pack no longer renders
+  theme check [<id>]        Fail if any pack no longer renders or fails an app's schema
   theme preview <id> [dir]  Render a pack to a directory and print the path
 
 Env:

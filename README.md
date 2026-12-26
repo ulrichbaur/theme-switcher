@@ -60,7 +60,7 @@ theme toggle              # light ↔ dark, preferring the current theme's sibli
 theme variant             # next variant of the current family and appearance
 theme cycle               # next theme of the current appearance
 theme doctor              # active files, drift vs the current pack, live app state
-theme check [<id>]        # fail if any pack no longer renders
+theme check [<id>]        # fail if any pack no longer renders or fails an app's schema
 theme preview <id> [dir]  # render a pack to a directory, print the path
 ```
 
