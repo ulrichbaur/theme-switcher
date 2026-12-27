@@ -18,3 +18,18 @@ set -g pane-border-style fg={{term.8}}
 set -g pane-active-border-style fg={{chrome.accent}}
 
 set -g clock-mode-colour '{{chrome.accent}}'
+
+# Popups, menus and the choose-tree preview use tmux's theme colours. The pack
+# sets the appearance, so they don't depend on what tmux detects.
+# -q: older tmux versions don't have these options.
+set -sq theme {{appearance}}
+set -sq {{appearance}}-theme-black '{{ui.bg}}'
+set -sq {{appearance}}-theme-white '{{ui.fg}}'
+set -sq {{appearance}}-theme-dark-grey '{{ui.bg_p1}}'
+set -sq {{appearance}}-theme-light-grey '{{term.8}}'
+set -sq {{appearance}}-theme-red '{{term.1}}'
+set -sq {{appearance}}-theme-green '{{term.2}}'
+set -sq {{appearance}}-theme-yellow '{{term.3}}'
+set -sq {{appearance}}-theme-blue '{{term.4}}'
+set -sq {{appearance}}-theme-magenta '{{term.5}}'
+set -sq {{appearance}}-theme-cyan '{{term.6}}'
